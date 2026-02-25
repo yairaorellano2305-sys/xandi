@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Xandi 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+
+
+<style>
+    body {
+        background: linear-gradient(to right, #ff0080, #ffcce6);
+        text-align: center;
+        font-family: 'arial', sans-serif;
+        margin: 0;
+        padding: 20px;
+        color: #fff;
+    }
+
+   h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+}
+
+h2 {
+    font-family: 'arial', cursive;
+    font-size: 32px;
+}
+    
+
+    .card {
+        background: rgba(255,255,255,0.2);
+        padding: 20px;
+        border-radius: 20px;
+        margin: 20px auto;
+        width: 80%;
+        max-width: 500px;
+        backdrop-filter: blur(10px);
+        
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        background-color: #ff4da6;
+        color: white;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        margin-top: 15px;
+        transition: 0.3s;
+        
+    }
+
+    button:hover {
+        background-color: #ff1a8c;
+        transform: scale(1.1);
+        
+    }
+
+    #mensajeSecreto {
+        display: none;
+        margin-top: 15px;
+        font-size: 20px;
+    }
+
+    input {
+        padding: 8px;
+        border-radius: 10px;
+        border: none;
+        margin-top: 10px;
+        text-align: center;
+    }
+    .carrusel {
+    margin-top: 15px;
+}
+
+
+.carrusel img {
+    width: 280px;
+    height: 350px;
+    object-fit: cover;
+}
+
+.botonesCarrusel button {
+    margin: 10px;
+    padding: 8px 15px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Para Mi Persona Favorita </h1>
+
+<div class="card">
+    <h2>Nuestro Tiempo Juntos</h2>
+    <p id="contador"></p>
+</div>
+
+<div class="card">
+    <h2>No presiones este botón</h2>
+    <button onclick="botonSorpresa()">Presionar</button>
+</div>
+
+<div class="card">
+    <h2>Carta para ti</h2>
+    <button onclick="mostrarCarta()">Abrir carta</button>
+    <p id="carta" style="display:none; margin-top:15px;">
+        En esta carta virtual, quiero expresar lo mucho que te quiero y te amo, se que ha pasado poquito<br>
+        tiempo pero parece que nos conocieramos desde hace mucho, no soy de hacer estas cosas pero<br>
+        tu despiertas ese lado de mi, el lado tierno, dulce y amoroso, me gusta como eres, me gusta tus <br>
+        ojitos, tu carita, tus manos,todo menos que ere peon, pero bueno eso demuestra que estamos <br>
+        haciendo las cosas bien y que hay confianza entre los dos.<br>
+        Le doy gracias a Dios por haberte puesto en mi camino sin yo darme cuenta y sin saber nada de<br>
+        ti me  hace graacia la forma en la que nos empezamos a hablar pero el hecho de saber que era tu <br>
+        crush uff me hace sentir aún mas querida por ti.<br>
+        Soy la mas feliz estando contigo, no importa si no hablamos o si solo miramos lejos, todo está bien<br>
+        si es contigo, tal vez no sepa bien como redactar esta carta pero es que son muchas cosas que<br>
+        simplemente dejo que fluyan mis dedos...<br>
+    </p>
+</div>
+
+<div class="card">
+    <h2>Pregunta importante</h2>
+    <p>¿Quién ama más?</p>
+    <input type="text" id="respuesta" placeholder="Escribe tu respuesta">
+    <br>
+    <button onclick="verificar()">Responder</button>
+</div>
+
+<div class="card">
+    <h2>Mensaje Secreto</h2>
+    <button onclick="mostrarSecreto()">Descubrir</button>
+
+    <div id="contenidoSecreto" style="display:none;">
+        <img src="img/xandi.jpg" width="250" style="border-radius:20px; margin-top:15px;">
+        <p>Eres mi persona favorita, me siento una niña contigo, te amoo.</p>
+    </div>
+<div class="card">
+    <h2>Nuestros Momentos</h2>
+
+    <div class="carrusel">
+        <img id="imagenCarrusel" src="img/foto1.jpeg">
+        
+
+    </div>
+
+    <div class="botonesCarrusel">
+        <button onclick="anterior()">⟵</button>
+        <button onclick="siguiente()">⟶</button>
+    </div>
+</div>
+
+<script>
+    // FECHA DESDE QUE ESTÁN JUNTOS (CAMBIA ESTA FECHA)
+    const fechaInicio = new Date("2025-12-01");
+    const hoy = new Date();
+    const diferencia = hoy - fechaInicio;
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    document.getElementById("contador").innerText = 
+        "Llevamos " + dias + " días jodiendo juntos "
+
+    function botonSorpresa() {
+        alert("Asi de necio me gustas ");
+    }
+
+function mostrarCarta() {
+    document.getElementById("carta").style.display = "block";
+}
+
+    function verificar() {
+        const respuesta = document.getElementById("respuesta").value.toLowerCase();
+        if (respuesta.includes("yo")) {
+            alert("Yo se que tú mas pero yo tambien bobito ");
+        } else {
+            alert("Si yo te amooooooooooooooooo");
+        }
+        
+    }
+
+ function mostrarSecreto() {
+    document.getElementById("contenidoSecreto").style.display = "block";document.getElementById("mensajeSecreto").style.display = "block";
+      
+    }
+    let imagenes = [
+   "img/foto1.jpeg",
+   "img/foto2.jpeg",
+   "img/foto3.jpeg",
+   "img/foto4.jpeg",
+   "img/foto5.jpeg"
+
+];
+
+let indice = 0;
+let img = document.getElementById("imagenCarrusel");
+
+function cambiarImagen() {
+    img.style.opacity = 0;
+
+    setTimeout(() => {
+        img.src = imagenes[indice];
+        img.style.opacity = 1;
+    }, 300);
+}
+
+function siguiente() {
+    indice++;
+    if (indice >= imagenes.length) {
+        indice = 0;
+    }
+    cambiarImagen();
+}
+
+function anterior() {
+    indice--;
+    if (indice < 0) {
+        indice = imagenes.length - 1;
+    }
+    cambiarImagen();
+}
+</script>
+
+</body>
+</html> 
